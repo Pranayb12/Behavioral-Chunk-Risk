@@ -11,21 +11,26 @@ def generate_snapshots(user_intent_df):
 
     snapshots = []
 
-    for i in range(1, len(user_intent_df)):
-        # Time of Current Event
-        current_time = user_intent_df.iloc[i]["time"]
-        # Previous Intent Level
-        previous_intent = user_intent_df.iloc[i-1]["intent_level"]
-        # Current Intent Level
-        current_intent = user_intent_df.iloc[i]["intent_level"]
+    for user_id, user_data in user_intent_df.groupby("user_id"):
 
-        snapshot = {
-            "time":current_time,
-            "previous_intent": previous_intent,
-            "current_intent" : current_intent
-        }
+        user_data = user_data.sort_values("time")
 
-        snapshots.append(snapshot)
+        for i in range(1, len(user_data)):
+            # Time of Current Event
+            current_time = user_data.iloc[i]["time"]
+            # Previous Intent Level
+            previous_intent = user_data.iloc[i-1]["intent_level"]
+            # Current Intent Level
+            current_intent = user_data.iloc[i]["intent_level"]
 
-        return pd.DataFrame(snapshots)
+            snapshots.append({
+                "user_id":user_id,
+                "time":current_time,
+                "previous_intent": previous_intent,
+                "current_intent" : current_intent
+            })
+
+    snapshots_df = pd.DataFrame(snapshots)
+
+    return snapshots_df    
 

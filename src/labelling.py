@@ -1,5 +1,3 @@
-
-
 def label_snapshot(snapshot_row, future_intents, intent_order):
 
     """

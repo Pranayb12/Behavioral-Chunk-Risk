@@ -1,0 +1,4 @@
+intent_levels:
+  Exploration: 1
+  Commitment: 2
+  Value_Realization: 3
